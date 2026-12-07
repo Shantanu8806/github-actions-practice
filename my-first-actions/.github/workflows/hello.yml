@@ -1,0 +1,19 @@
+name: My First Github Actions
+
+on: 
+  push:
+  workflow_dispatch:
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      -name: Say Hello
+       run:  echo "Hello from github actions!"
+       
+      -name: Show current directory
+       run: pwd
+       
+      -name: show files
+       run: ls -la
+  
