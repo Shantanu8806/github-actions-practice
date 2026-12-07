@@ -1,4 +1,4 @@
-name: My First Github Actions
+name: My Linux CI Pipeline
 
 on: 
   push:
@@ -8,9 +8,18 @@ jobs:
   hello:
     runs-on: ubuntu-latest
     steps:
-      -name: Say Hello
-       run:  echo "Hello from github actions!"
-       
+      -name: Print username
+       run: echo "User is $(whoami)."
+        
+      -name: Show date
+       run: date
+
+      -name: Show linux kernel information
+       run: uname -a
+
+      -name: Print custom message
+       run: echo "Hello Shantanu welcome to github actions"
+      
       -name: Show current directory
        run: pwd
        
