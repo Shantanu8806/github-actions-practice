@@ -1,0 +1,29 @@
+
+name: My Linux CI Pipeline
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  linux-commands:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print username
+        run: whoami
+
+      - name: Show Linux kernel information
+        run: uname -a
+
+      - name: Show current date
+        run: date
+
+      - name: Print custom message
+        run: echo "Hello Shantanu! Welcome to GitHub Actions."
+
+      - name: Show current directory
+        run: pwd
+
+      - name: List repository files
+        run: ls -la
