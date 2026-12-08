@@ -1,0 +1,69 @@
+name: Lesson 2 - CI Pipeline
+
+on:
+  push:
+  branches:
+    - main
+  
+  pull_request:
+    branches:
+      - main
+  
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+      
+      - name: Show Repository Files 
+        run: ls -la
+      
+      - name: Build Simulation
+        run: echo "Building simulation..."
+  
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+      
+      - name: Show Repository Files 
+        run: ls -la
+      
+      - name: Test Simulation
+        run: echo "Running tests simulation..."
+  
+  security-scan:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+      
+      - name: Show Repository Files 
+        run: ls -la
+      
+      - name: Security Scan Simulation
+        run: echo "Running security scan simulation..."
+
+  
+  deploy:
+    needs: [build, test, security-scan]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+      
+      - name: Show Repository Files 
+        run: ls -la
+      
+      - name: Deploy Simulation
+        run: echo "Deploying simulation..."
