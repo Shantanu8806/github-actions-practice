@@ -4,11 +4,12 @@ on:
   push:
     branches:
       - main
+      - development
   
   pull_request:
     branches:
       - main
-  
+      - development
   workflow_dispatch:
 
 env:
@@ -48,7 +49,7 @@ jobs:
           echo "Deploying application to production environment..."
       
       - name: Development Branch Execution
-        if: github.ref == 'refs/heads/development' 
+        if: github.ref == 'refs/heads/development'
         run: |
           echo "Development branch detected"
           echo "Deploying application to development environment..."
@@ -73,5 +74,5 @@ jobs:
         run: |
           echo "CI execution failed. Please check the logs for details."
 
-              
-    
+
+
