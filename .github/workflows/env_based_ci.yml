@@ -1,0 +1,77 @@
+name: Environment-Based CI
+
+on:
+  push:
+    branches:
+      - main
+  
+  pull_request:
+    branches:
+      - main
+  
+  workflow_dispatch:
+
+env:
+  APP_NAME: "github-actions-practice"
+  APP_VERSION: "1.0"
+
+jobs:   
+  enviornment-ci:
+    runs-on: ubuntu-latest
+
+    env:
+      DEPLOY_ENV: "testing"
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+      
+      - name: Show Repository Files 
+        run: ls -la
+      
+      - name: Show Application Variables
+        run: |
+          echo "Application Name: ${{ env.APP_NAME }}"
+          echo "Application Version: ${{ env.APP_VERSION }}"
+          echo "Deployment Environment: ${{ env.DEPLOY_ENV }}"
+
+      - name: Display Repository information
+        run: |
+          echo "Repository Name: ${{ github.repository }}"
+          echo "Repository Owner: ${{ github.repository_owner }}"
+          echo "Repository URL: ${{ github.server_url }}/${{ github.repository }}"
+      
+      - name: Main Branch Execution
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "Main branch detected"
+          echo "Deploying application to production environment..."
+      
+      - name: Development Branch Execution
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "Development branch detected"
+          echo "Deploying application to development environment..."
+      
+      - name: Access Secure Token
+        env:
+          TOKEN : ${{ secrets.DEMO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "Token is not set"
+          else
+            echo "Token is set"
+          fi
+
+      - name: Simulating CI execution
+        run: |
+          echo "Simulating CI execution..."
+          echo "Application build and test completed successfully."
+      
+      - name: Failure Handler
+        if: failure()
+        run: |
+          echo "CI execution failed. Please check the logs for details."
+
+              
+    
