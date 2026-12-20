@@ -11,8 +11,8 @@ on:
       - development
   workflow_dispatch:
 
-  permissions:
-    contents: read
+permissions:
+  contents: read
   
 jobs:
   test:
