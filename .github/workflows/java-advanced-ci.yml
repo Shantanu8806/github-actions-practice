@@ -41,7 +41,7 @@ jobs:
   inspect-artifacts:
     name: Inspect Build Artifact
     runs-on: ubuntu-latest
-    needs: build and test
+    needs: build-and-test
 
     steps:
       - name: Download Artifacts
