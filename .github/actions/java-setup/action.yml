@@ -1,0 +1,27 @@
+name: Java Setup and Verification
+description: A GitHub Action to set up Java and verify the Maven environment.
+
+
+inputs:
+  java-version:
+    description: 'The version of Java to set up (e.g., 17, 21).'
+    required: false
+    default: '17'
+  
+runs:
+  using: 'composite'
+
+  steps:
+    - name: Set up JDK
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'temurin'
+        java-version: ${{ inputs.java-version }}
+        cache: 'maven'
+
+    - name: Verify Java Installation
+      run: |
+        echo "Java Version:"
+        java -version
+        echo "Maven Version:"
+        mvn -version
