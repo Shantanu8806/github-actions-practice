@@ -73,10 +73,12 @@ jobs:
           name: java-build
           path: downloaded-artifact
       
-      - name: Inspect Artifact
+      - name: Inspect artifact
         run: |
           echo "Inspecting downloaded artifact..."
-          ls -la downloaded-artifact
+          ls -lh downloaded-artifact/
 
           echo "Generating SHA256 checksum for the artifact..."
-          sha256sum downloaded-artifact/*.jar > downloaded-artifact/checksum.txt
+          sha256sum downloaded-artifact/*.jar
+
+          echo "Checksum generation completed."
