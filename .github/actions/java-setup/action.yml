@@ -20,6 +20,7 @@ runs:
         cache: 'maven'
 
     - name: Verify Java Installation
+      shell: bash
       run: |
         echo "Java Version:"
         java -version
